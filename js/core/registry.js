@@ -8,8 +8,28 @@
   const tools = [];
   let activeToolId = null;
   let activeCleanup = null;
+  let activeModality = 'ALL';
 
   const THEME_STORAGE_KEY = 'medscore_theme_v1';
+
+  const DEFAULT_MODALITIES = {
+    aspects: ['CT', 'MRI'],
+    'ich-score': ['CT'],
+    'aast-liver-spleen': ['CT'],
+    wells: ['US', 'CT'],
+    pancreatitis: ['CT'],
+    'ao-ota': ['X-Ray', 'CT'],
+    'ficat-arlet': ['X-Ray', 'MRI'],
+    'lung-rads': ['CT'],
+    'li-rads': ['CT', 'MRI'],
+    'pi-rads': ['MRI'],
+    'o-rads': ['US', 'MRI']
+  };
+
+  function getToolModalities(tool) {
+    if (Array.isArray(tool.modalities) && tool.modalities.length) return tool.modalities;
+    return DEFAULT_MODALITIES[tool.id] || [];
+  }
 
   function register(toolConfig) {
     if (!toolConfig || !toolConfig.id) {
@@ -80,8 +100,12 @@
 
     const q = (filterText || '').trim().toLowerCase();
     const filtered = tools.filter((t) => {
+      const mods = getToolModalities(t);
+      if (activeModality !== 'ALL' && !mods.includes(activeModality)) {
+        return false;
+      }
       if (!q) return true;
-      const hay = [t.name, t.shortName, t.category, t.description, (t.keywords || []).join(' ')]
+      const hay = [t.name, t.shortName, t.category, t.description, mods.join(' '), (t.keywords || []).join(' ')]
         .join(' ')
         .toLowerCase();
       return hay.includes(q);
@@ -102,9 +126,13 @@
 
     let html = '';
     groups.forEach((items, category) => {
-      html += `<div class="nav-group"><div class="nav-group-label">${escapeHtml(category)}</div>`;
+      html += `<div class="nav-group"><div class="nav-group-label">${escapeHtml(category)} (${items.length})</div>`;
       items.forEach((tool) => {
         const isActive = tool.id === activeToolId;
+        const mods = getToolModalities(tool);
+        const modTagsHtml = mods.length
+          ? `<span class="nav-mod-tags">${mods.map((m) => `<span class="nav-mod-tag">${escapeHtml(m)}</span>`).join('')}</span>`
+          : '';
         const badgeHtml = tool.status === 'ready'
           ? '<span class="nav-pill nav-pill-ready">Sẵn sàng</span>'
           : '<span class="nav-pill nav-pill-soon">Mở rộng</span>';
@@ -113,6 +141,7 @@
             <span class="nav-item-main">
               <span class="nav-item-name">${escapeHtml(tool.shortName || tool.name)}</span>
               <span class="nav-item-desc">${escapeHtml(tool.description || '')}</span>
+              ${modTagsHtml}
             </span>
             ${badgeHtml}
           </button>
@@ -242,6 +271,17 @@
     const searchInput = document.getElementById('toolSearchInput');
     if (searchInput) {
       searchInput.addEventListener('input', (e) => renderSidebar(e.target.value));
+    }
+
+    const modFilter = document.getElementById('modalityFilter');
+    if (modFilter) {
+      modFilter.querySelectorAll('[data-mod-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeModality = btn.getAttribute('data-mod-filter') || 'ALL';
+          modFilter.querySelectorAll('[data-mod-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderSidebar(searchInput ? searchInput.value : '');
+        });
+      });
     }
 
     const openBtn = document.getElementById('openSidebarBtn');
