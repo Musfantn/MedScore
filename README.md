@@ -1,59 +1,44 @@
 # MedScore CĐHA — Bộ Công Cụ Chấm Điểm Lâm Sàng & Đọc Phim
 
-Ứng dụng web nhẹ, **chạy hoàn toàn offline** (mở trực tiếp `index.html` trên máy trạm đọc phim PACS hoặc triển khai lên bất kỳ máy chủ tĩnh nào như GitHub Pages, Nginx, IIS) với kiến trúc mô-đun dễ mở rộng.
+Ứng dụng web nhẹ, **chạy hoàn toàn offline** (mở trực tiếp `index.html` trên máy trạm đọc phim PACS hoặc qua GitHub Pages tại `https://musfantn.github.io/MedScore/`) với kiến trúc mô-đun dễ mở rộng và **bộ lọc nhanh theo phương thức (`Tất cả | CT | MRI | US | X-Ray`)**.
 
-## Danh sách 11 công cụ đã sẵn sàng sử dụng
+## Danh sách 22 công cụ đã sẵn sàng sử dụng
 
-### Thần kinh • Đột quỵ
-1. **ASPECTS (Nhồi máu não cấp vùng MCA)** — Sơ đồ 2 lát cắt tương tác đồng thời cả 2 bán cầu (P & T), 3 chế độ hiển thị (*Vùng chuẩn / Bản đồ màu / Viền CT*), tự tách điểm, nhận định và báo cáo.
-2. **ICH Score + ABC/2 (Hemphill 2001)** — Tính nhanh thể tích khối máu tụ theo công thức `A×B×C/2` (nhập cm hoặc số lát cắt × bề dày mm), tự động đánh giá ngưỡng `≥ 30 mL` và tỷ lệ tử vong 30 ngày.
+### Thần kinh • Đột quỵ (4)
+1. **ASPECTS (Nhồi máu não cấp vùng MCA)** `[CT, MRI]` — Sơ đồ 2 lát cắt tương tác đồng thời cả 2 bán cầu (P & T), 3 chế độ hiển thị (*Vùng chuẩn / Bản đồ màu / Viền CT*).
+2. **pc-ASPECTS (Tuần hoàn sau)** `[CT, MRI]` — Sơ đồ SVG 8 vùng hệ sống–nền (10đ, Cuống não & Cầu não `-2đ`).
+3. **ICH Score + ABC/2 (Hemphill 2001)** `[CT]` — Máy tính thể tích `A×B×C/2` & tỷ lệ tử vong 30 ngày.
+4. **Fazekas & Scheltens MTA** `[MRI]` — Bệnh chất trắng mạch máu nhỏ (0–3) & teo hải mã theo ngưỡng tuổi 75 (0–4).
 
-### Chấn thương • Cấp cứu
-3. **AAST 2018 — Chấn thương Gan & Lách** — Phân độ I–V riêng cho Gan và Lách kèm sơ đồ minh họa, tích hợp tổn thương mạch máu & thoát mạch chủ động (*active bleeding*).
-4. **Tiêu chuẩn Wells (DVT & PE)** — Đánh giá cả huyết khối tĩnh mạch sâu chi dưới (DVT) và thuyên tắc động mạch phổi (PE) theo phân tầng 2 mức & 3 mức.
-5. **Viêm tụy cấp (Balthazar CTSI / mCTSI Mortele 2004 / Revised Atlanta 2012)** — Tính song song CTSI & mCTSI và phân loại ổ dịch `APFC`, `Pseudocyst`, `ANC`, `WON`.
+### Chấn thương • Cấp cứu (4)
+5. **AAST 2018 — Gan & Lách** `[CT]` — Độ I–V kèm tổn thương mạch máu / thoát mạch chủ động.
+6. **AAST 2018 — Thận** `[CT]` — Độ I–V, cân Gerota, đường bài xuất nước tiểu & mạch máu cuống thận.
+7. **Tiêu chuẩn Wells (DVT & PE)** `[US, CT]` — Phân tầng 2 mức & 3 mức kèm lộ trình Doppler / CTPA.
+8. **Viêm tụy cấp (CTSI / mCTSI / Atlanta 2012)** `[CT]` — Balthazar CTSI, Modified CTSI Mortele 2004 & `APFC / Pseudocyst / ANC / WON`.
 
-### Cơ xương khớp (MSK)
-6. **Phân loại gãy xương dài AO/OTA 2018** — Xây dựng mã chuẩn (`1`, `2R`, `2U`, `3`, `4`, `4F`, `44` cổ chân Weber A/B/C), sơ đồ xương dài minh họa trực quan đoạn gãy và hình thái `A/B/C`.
-7. **Phân độ hoại tử chỏm xương đùi Ficat–Arlet (0–IV / A–F)** — Đánh giá độc lập 2 khớp háng Phải/Trái kèm sơ đồ minh họa dấu hiệu đường đôi MRI, xơ xương/nang, dấu hiệu liềm sáng (*Crescent sign*) và thoái hóa thứ phát.
+### CĐHA Bụng • Tiết niệu & Lồng ngực (3)
+9. **Bosniak v2019 (Nang thận)** `[CT, MRI]` — Định lượng bề dày thành/vách (`≤2, 3, ≥4 mm`), số vách, HU & nốt ngấm thuốc.
+10. **Modified Hinchey (Viêm túi thừa)** `[CT]` — Độ `0, Ia, Ib, II, III, IV` & ngưỡng dẫn lưu áp-xe qua da.
+11. **Fleischner Society 2017** `[CT]` — Lịch theo dõi nốt phổi **tình cờ** (đặc / bán đặc / kính mờ) theo nguy cơ thấp/cao.
 
-### Hệ thống RADS (ACR)
-8. **ACR Lung-RADS v2022** — Tính đường kính trung bình nốt đặc, bán đặc (kèm phần đặc), kính mờ (GGN), đường thở, kén không điển hình; hỗ trợ `0`, `1`, `4X`, `S` và lịch theo dõi LDCT.
-9. **ACR CT/MRI LI-RADS v2018** — Bảng chẩn đoán tương tác tự tô sáng ô kết quả (`LR-3/4/5`), hỗ trợ quy tắc `10–19 mm` (*vỏ → LR-4; thải thuốc/tăng trưởng → LR-5*), hiệu chỉnh đặc điểm phụ (không vượt quá `LR-4`) và phân loại trực tiếp (`LR-NC/1/2/TIV/M`).
-10. **ACR PI-RADS v2.1** — Sơ đồ vùng tuyến tiền liệt tương tác (`PZ` / `TZ`), quy tắc nâng bậc `2+1` & `3+1` ở TZ, `DCE` ở PZ, nâng `4 → 5` khi `≥ 15 mm / EPE` và máy tính mật độ **PSAD**.
-11. **ACR O-RADS (US v2022 & MRI)** — Phân loại khối buồng trứng/phần phụ theo tình trạng mãn kinh, kích thước `10 cm`, số lượng nhú, Color Score `1–4` và cổ trướng/nốt phúc mạc.
+### Cơ xương khớp — MSK (5)
+12. **AO/OTA 2018 (Gãy xương dài)** `[X-Ray, CT]` — Mã hóa `1, 2R, 2U, 3, 4, 4F, 44` kèm sơ đồ xương dài SVG.
+13. **Ficat–Arlet (Hoại tử chỏm xương đùi)** `[X-Ray, MRI]` — Giai đoạn `0–IV` (2 bên háng) & dấu hiệu *Crescent sign*.
+14. **Kellgren–Lawrence (Khớp gối)** `[X-Ray]` — Độ `0–4` độc lập 2 khớp gối Phải / Trái kèm sơ đồ SVG.
+15. **Salter–Harris (Sụn tiếp hợp trẻ em)** `[X-Ray]` — Loại `I–V` (*S–A–L–T–R*) kèm sơ đồ SVG.
+16. **MRI Cột sống (Pfirrmann & MSU)** `[MRI]` — Thoái hóa đĩa đệm `I–V` & vị trí thoát vị `1–3 × A–C` tương tác SVG.
 
-### Các thang điểm định hướng mở rộng tiếp theo
-- `pc-ASPECTS`, `NIHSS`, `Bosniak v2019`, `ACR TI-RADS`.
+### Hệ thống RADS — ACR (6)
+17. **ACR Lung-RADS v2022** `[CT]` — Nốt phổi LDCT tầm soát (`0, 1, 2, 3, 4A, 4B, 4X, S`).
+18. **ACR CT/MRI LI-RADS v2018** `[CT, MRI]` — Bảng chẩn đoán tự tô sáng ô (`LR-1` → `LR-5`, `LR-TIV`, `LR-M`).
+19. **ACR PI-RADS v2.1** `[MRI]` — Sơ đồ `PZ / TZ`, quy tắc `2+1`, `3+1`, `EPE` & máy tính **PSAD**.
+20. **ACR O-RADS (US v2022 & MRI)** `[US, MRI]` — Phân loại khối buồng trứng/phần phụ & Color Score `1–4`.
+21. **ACR TI-RADS 2017** `[US]` — 5 đặc điểm siêu âm tuyến giáp, `TR1–TR5` & ngưỡng `FNA` / theo dõi.
+22. **ACR BI-RADS (Ấn bản 5)** `[US, X-Ray, MRI]` — Từ vựng tuyến vú, mật độ A–D & phân loại `0–6`.
+
+### Định hướng mở rộng tiếp theo
+- `NIHSS`, `CAD-RADS 2.0`.
 
 ## Cách sử dụng
-- Mở trực tiếp tệp `index.html` bằng trình duyệt bất kỳ (Chrome, Edge, Firefox) — **không cần Node.js hay kết nối Internet**.
-- Hoặc chia sẻ nội bộ trong khoa:
-  ```powershell
-  python -m http.server 8080
-  ```
-- Hỗ trợ chuyển đổi **Chế độ PACS (Tối)** / **Chế độ Sáng**, tìm kiếm nhanh thang điểm ở thanh bên trái, và sao chép 1 chạm báo cáo chuẩn PACS/RIS.
-
-## Cấu trúc dự án
-```text
-├── index.html
-├── css/styles.css
-└── js/
-    ├── core/
-    │   ├── registry.js          # Bộ đăng ký & định tuyến công cụ (window.MedTools)
-    │   └── ui-helpers.js        # Thành phần giao diện dùng chung (window.MedUI)
-    ├── tools/
-    │   ├── aspects/             # Công cụ ASPECTS hai bán cầu tương tác
-    │   ├── ich-score.js
-    │   ├── aast-liver-spleen.js
-    │   ├── wells.js
-    │   ├── pancreatitis.js
-    │   ├── ao-ota.js
-    │   ├── ficat-arlet.js
-    │   ├── lung-rads.js
-    │   ├── li-rads.js
-    │   ├── pi-rads.js
-    │   ├── o-rads.js
-    │   └── roadmap-tools.js
-    └── app.js
-```
+- Mở trực tiếp tệp `index.html` trên trình duyệt (Chrome, Edge, Firefox) — **không cần Node.js hay kết nối Internet**.
+- Hoặc chạy nội bộ: `python -m http.server 8080`.

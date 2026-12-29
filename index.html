@@ -47,6 +47,14 @@
         <input id="toolSearchInput" type="search" placeholder="Tìm thang điểm..." autocomplete="off" aria-label="Tìm thang điểm" />
       </div>
 
+      <div id="modalityFilter" class="modality-filter" role="group" aria-label="Lọc theo phương thức chẩn đoán hình ảnh">
+        <button type="button" class="mod-chip active" data-mod-filter="ALL">Tất cả</button>
+        <button type="button" class="mod-chip" data-mod-filter="CT">CT</button>
+        <button type="button" class="mod-chip" data-mod-filter="MRI">MRI</button>
+        <button type="button" class="mod-chip" data-mod-filter="US">US</button>
+        <button type="button" class="mod-chip" data-mod-filter="X-Ray">X-Ray</button>
+      </div>
+
       <nav id="toolNav" class="sidebar-nav" aria-label="Các thang điểm y khoa">
         <!-- Populated dynamically by registry.js -->
       </nav>
@@ -103,22 +111,35 @@
   <script defer src="js/tools/aspects/aspects-data.js"></script>
   <script defer src="js/tools/aspects/aspects-svg.js"></script>
   <script defer src="js/tools/aspects/aspects-tool.js"></script>
+  <script defer src="js/tools/pc-aspects.js"></script>
   <script defer src="js/tools/ich-score.js"></script>
+  <script defer src="js/tools/fazekas-mta.js"></script>
 
   <!-- Chấn thương • Cấp cứu -->
   <script defer src="js/tools/aast-liver-spleen.js"></script>
+  <script defer src="js/tools/aast-kidney.js"></script>
   <script defer src="js/tools/wells.js"></script>
   <script defer src="js/tools/pancreatitis.js"></script>
+
+  <!-- CĐHA Bụng • Tiết niệu & Lồng ngực -->
+  <script defer src="js/tools/bosniak.js"></script>
+  <script defer src="js/tools/hinchey.js"></script>
+  <script defer src="js/tools/fleischner.js"></script>
 
   <!-- Cơ xương khớp (MSK) -->
   <script defer src="js/tools/ao-ota.js"></script>
   <script defer src="js/tools/ficat-arlet.js"></script>
+  <script defer src="js/tools/kellgren-lawrence.js"></script>
+  <script defer src="js/tools/salter-harris.js"></script>
+  <script defer src="js/tools/spine-mri.js"></script>
 
   <!-- Hệ thống RADS (ACR) -->
   <script defer src="js/tools/lung-rads.js"></script>
   <script defer src="js/tools/li-rads.js"></script>
   <script defer src="js/tools/pi-rads.js"></script>
   <script defer src="js/tools/o-rads.js"></script>
+  <script defer src="js/tools/ti-rads.js"></script>
+  <script defer src="js/tools/bi-rads.js"></script>
 
   <!-- Roadmap & Bootstrap -->
   <script defer src="js/tools/roadmap-tools.js"></script>
