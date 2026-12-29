@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedScore CĐHA — Bộ Công Cụ Chấm Điểm Lâm Sàng &amp; Đọc Phim</title>
+  <meta name="description" content="Công cụ chấm điểm ASPECTS nhồi máu não cấp có sơ đồ minh họa chuẩn vùng tương tác, hỗ trợ đọc phim CT/MRI nhanh trong thực hành lâm sàng." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar (Multi-Tool Hub) -->
+    <aside id="appSidebar" class="sidebar" aria-label="Danh sách công cụ">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#brandGrad)" />
+            <path d="M18 7C12.5 7 8.5 11.2 8.5 17.2C8.5 22.8 11.8 27.5 16.5 28.8V21.5C14.8 20.8 13.8 19.1 13.8 17.2C13.8 14.5 15.7 12.6 18 12.6C20.3 12.6 22.2 14.5 22.2 17.2C22.2 19.1 21.2 20.8 19.5 21.5V28.8C24.2 27.5 27.5 22.8 27.5 17.2C27.5 11.2 23.5 7 18 7Z" fill="white" fill-opacity="0.92"/>
+            <circle cx="18" cy="17.2" r="2.2" fill="#0ea5e9"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284c7"/>
+                <stop offset="1" stop-color="#0f766e"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">MedScore <span class="brand-accent">CĐHA</span></span>
+          <span class="brand-subtitle">Thang điểm đọc phim nhanh</span>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Đóng menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input id="toolSearchInput" type="search" placeholder="Tìm thang điểm..." autocomplete="off" aria-label="Tìm thang điểm" />
+      </div>
+
+      <nav id="toolNav" class="sidebar-nav" aria-label="Các thang điểm y khoa">
+        <!-- Populated dynamically by registry.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-badge">
+          <span class="status-dot"></span>
+          <span>Chạy offline &amp; không lưu dữ liệu bệnh nhân</span>
+        </div>
+        <div class="footer-meta">Phiên bản 1.0 • Kiến trúc mô-đun mở rộng</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Mở danh sách công cụ">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <div class="topbar-breadcrumb">
+              <span id="activeToolCategory" class="badge-category">Thần kinh • Đột quỵ</span>
+            </div>
+            <h1 id="activeToolTitle" class="topbar-title">Thang điểm ASPECTS</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="topbarLivePill" class="topbar-live-pill" aria-live="polite"></div>
+          <button id="themeToggleBtn" class="btn btn-ghost btn-sm" type="button" title="Chuyển chế độ giao diện PACS (Tối) / Lâm sàng (Sáng)">
+            <span id="themeIcon" class="btn-icon" aria-hidden="true"></span>
+            <span id="themeLabel">Chế độ Sáng</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="toolMount" class="workspace-content" role="main">
+        <!-- Active tool renders here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Core & Tool Scripts (classic scripts for 100% file:// and static server compatibility) -->
+  <script defer src="js/core/registry.js"></script>
+  <script defer src="js/core/ui-helpers.js"></script>
+
+  <!-- Thần kinh • Đột quỵ -->
+  <script defer src="js/tools/aspects/aspects-data.js"></script>
+  <script defer src="js/tools/aspects/aspects-svg.js"></script>
+  <script defer src="js/tools/aspects/aspects-tool.js"></script>
+  <script defer src="js/tools/ich-score.js"></script>
+
+  <!-- Chấn thương • Cấp cứu -->
+  <script defer src="js/tools/aast-liver-spleen.js"></script>
+  <script defer src="js/tools/wells.js"></script>
+  <script defer src="js/tools/pancreatitis.js"></script>
+
+  <!-- Cơ xương khớp (MSK) -->
+  <script defer src="js/tools/ao-ota.js"></script>
+  <script defer src="js/tools/ficat-arlet.js"></script>
+
+  <!-- Hệ thống RADS (ACR) -->
+  <script defer src="js/tools/lung-rads.js"></script>
+  <script defer src="js/tools/li-rads.js"></script>
+  <script defer src="js/tools/pi-rads.js"></script>
+  <script defer src="js/tools/o-rads.js"></script>
+
+  <!-- Roadmap & Bootstrap -->
+  <script defer src="js/tools/roadmap-tools.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
