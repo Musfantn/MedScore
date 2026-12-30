@@ -14,9 +14,9 @@
     6: { pct: '100%', tier: 'severe', label: 'Tiên lượng cực nặng' }
   };
 
-  function calcAbc2Volume(aCm, bCm, cCm) {
-    if (!(aCm > 0 && bCm > 0 && cCm > 0)) return 0;
-    return (aCm * bCm * cCm) / 2;
+  function calcAbc2Volume(aMm, bMm, cMm) {
+    if (!(aMm > 0 && bMm > 0 && cMm > 0)) return 0;
+    return (aMm * bMm * cMm) / 2000;
   }
 
   function mountIchTool(container, ctx) {
@@ -27,7 +27,7 @@
       ivh: false,
       infratentorial: false,
       age80: false,
-      cMode: 'cm',      // 'cm' | 'slices'
+      cMode: 'mm',      // 'mm' | 'slices'
       a: '',
       b: '',
       c: '',
@@ -39,10 +39,10 @@
       const a = ui.setSafeNum(state.a);
       const b = ui.setSafeNum(state.b);
       let c = 0;
-      if (state.cMode === 'cm') {
+      if (state.cMode === 'mm') {
         c = ui.setSafeNum(state.c);
       } else {
-        c = (ui.setSafeNum(state.slices) * ui.setSafeNum(state.thicknessMm)) / 10;
+        c = ui.setSafeNum(state.slices) * ui.setSafeNum(state.thicknessMm);
       }
       return { a, b, c, vol: calcAbc2Volume(a, b, c) };
     }
@@ -54,7 +54,7 @@
     function buildReport(score, meta, volInfo) {
       const gcsText = state.gcs === 0 ? '13–15 (0 điểm)' : state.gcs === 1 ? '5–12 (+1 điểm)' : '3–4 (+2 điểm)';
       const volStr = volInfo.vol > 0
-        ? `≈ ${volInfo.vol.toFixed(1)} mL (ABC/2: ${volInfo.a} × ${volInfo.b} × ${volInfo.c.toFixed(2)} / 2)`
+        ? `≈ ${volInfo.vol.toFixed(1)} mL (ABC/2: ${volInfo.a} × ${volInfo.b} × ${volInfo.c.toFixed(1)} mm / 2000)`
         : (state.volLarge ? '≥ 30 mL' : '< 30 mL');
       return [
         `ĐÁNH GIÁ THANG ĐIỂM ICH SCORE — XUẤT HUYẾT NỘI SỌ NGUYÊN PHÁT`,
@@ -109,32 +109,32 @@
                 <div class="form-section-title">
                   <span>2. Tính nhanh thể tích khối máu tụ theo công thức ABC/2</span>
                   <div class="segmented">
-                    <button type="button" data-cmode="cm" class="${state.cMode === 'cm' ? 'active' : ''}">Nhập C (cm)</button>
+                    <button type="button" data-cmode="mm" class="${state.cMode === 'mm' ? 'active' : ''}">Nhập C (mm)</button>
                     <button type="button" data-cmode="slices" class="${state.cMode === 'slices' ? 'active' : ''}">Theo số lát cắt</button>
                   </div>
                 </div>
-                <p class="form-hint">A: đường kính lớn nhất (cm) • B: đường kính vuông góc với A trên cùng lát cắt (cm) • C: chiều cao khối máu tụ.</p>
+                <p class="form-hint">A: đường kính lớn nhất (mm) • B: đường kính vuông góc với A trên cùng lát cắt (mm) • C: chiều cao khối máu tụ (mm).</p>
                 <div class="num-input-grid">
                   <div class="num-field">
                     <label for="ichA">Đường kính A</label>
                     <div class="num-field-wrap">
-                      <input id="ichA" type="number" step="0.1" min="0" placeholder="0.0" value="${ui.esc(state.a)}" />
-                      <span class="num-field-unit">cm</span>
+                      <input id="ichA" type="number" step="1" min="0" placeholder="0" value="${ui.esc(state.a)}" />
+                      <span class="num-field-unit">mm</span>
                     </div>
                   </div>
                   <div class="num-field">
                     <label for="ichB">Đường kính B (⊥ A)</label>
                     <div class="num-field-wrap">
-                      <input id="ichB" type="number" step="0.1" min="0" placeholder="0.0" value="${ui.esc(state.b)}" />
-                      <span class="num-field-unit">cm</span>
+                      <input id="ichB" type="number" step="1" min="0" placeholder="0" value="${ui.esc(state.b)}" />
+                      <span class="num-field-unit">mm</span>
                     </div>
                   </div>
-                  ${state.cMode === 'cm'
+                  ${state.cMode === 'mm'
                     ? `<div class="num-field">
                         <label for="ichC">Chiều cao C</label>
                         <div class="num-field-wrap">
-                          <input id="ichC" type="number" step="0.1" min="0" placeholder="0.0" value="${ui.esc(state.c)}" />
-                          <span class="num-field-unit">cm</span>
+                          <input id="ichC" type="number" step="1" min="0" placeholder="0" value="${ui.esc(state.c)}" />
+                          <span class="num-field-unit">mm</span>
                         </div>
                       </div>`
                     : `<div class="num-field">
@@ -154,7 +154,7 @@
                 </div>
 
                 <div class="inline-calc-bar">
-                  <span>Thể tích ước tính (<strong>V = A×B×C / 2</strong>):</span>
+                  <span>Thể tích ước tính (<strong>V = A×B×C / 2000</strong>):</span>
                   <span id="ichVolDisplay" class="inline-calc-val" style="color:${volInfo.vol >= 30 ? 'var(--score-severe)' : 'var(--accent)'};">
                     ${volInfo.vol > 0 ? `${volInfo.vol.toFixed(1)} mL ${volInfo.vol >= 30 ? '(≥ 30 mL)' : '(< 30 mL)'}` : '— mL'}
                   </span>
@@ -268,7 +268,7 @@
                 <h4>Sai số cần lưu ý</h4>
                 <ul>
                   <li>Công thức ABC/2 chính xác nhất với khối máu tụ hình bầu dục/tròn; có thể ước lượng hơi cao với khối máu tụ rất méo mó hoặc liên quan dùng thuốc chống đông.</li>
-                  <li>Lưu ý luôn đổi bề dày lát cắt từ <code>mm</code> sang <code>cm</code> (chia 10) trước khi nhân.</li>
+                  <li>Đo trực tiếp trên PACS theo đơn vị <code>mm</code>, sau đó chia <code>2000</code> để quy đổi chính xác sang thể tích <code>mL</code> (<code>cm³</code>).</li>
                 </ul>
               </div>
             </div>
