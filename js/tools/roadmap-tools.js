@@ -8,16 +8,6 @@
 
   const PLANNED_TOOLS = [
     {
-      id: 'nihss',
-      name: 'Thang điểm NIHSS',
-      shortName: 'NIHSS',
-      category: 'Thần kinh • Đột quỵ',
-      description: 'Đánh giá mức độ nặng khiếm khuyết thần kinh (0–42)',
-      modalities: ['CT', 'MRI'],
-      keywords: ['nihss', 'lam sang', 'dot quy', 'liet'],
-      summary: '11 mục đánh giá lâm sàng đột quỵ cấp, tích hợp trực tiếp với ngưỡng chỉ định tiêu sợi huyết và lấy huyết khối cơ học.'
-    },
-    {
       id: 'cad-rads',
       name: 'ACR CAD-RADS 2.0 (Động mạch vành)',
       shortName: 'CAD-RADS 2.0',
